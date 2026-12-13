@@ -25,7 +25,7 @@ npm install
 # 开发运行（直接在桌面上飘雪）
 npm start
 
-# 打包成 Windows 安装包 + 便携版（输出到 release/）
+# 打包成 Windows 安装包（输出到 release/）
 npm run dist
 
 # 只生成免安装便携版 .exe
