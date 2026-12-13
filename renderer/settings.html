@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <title>SnowTale</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="shell">
+    <div class="titlebar"></div>
+    <div class="scroll">
+
+      <!-- header -->
+      <div class="card hero">
+        <div class="hrow spread">
+          <div>
+            <div class="h1">🎄 SnowTale</div>
+            <div class="hrow" style="gap:5px;margin-top:2px;">
+              <span class="dot" id="statusDot"></span>
+              <span class="sub" id="statusText">正在飘雪</span>
+            </div>
+          </div>
+          <div class="chips">
+            <div class="chip">❄️ <b id="statFlakes">0</b></div>
+            <div class="chip">⛄ <b id="statSnowmen">0</b></div>
+            <div class="chip">🚜 <b id="statPlow">0</b></div>
+          </div>
+          <button class="btn danger" id="btnPause">⏸ 暂停</button>
+          <button class="btn" id="btnQuit">✖</button>
+        </div>
+      </div>
+
+      <!-- snow location + actions -->
+      <div class="card">
+        <div class="hrow spread wrap" style="gap:7px;">
+          <div class="toggle-row">
+            <div class="toggle"><input type="checkbox" id="tgTaskbar"><span class="track"><span class="thumb"></span></span></div>
+            <div class="sub small" style="margin-top:2px;">🏔️ 任务栏积雪</div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle"><input type="checkbox" id="tgGround"><span class="track"><span class="thumb"></span></span></div>
+            <div class="sub small" style="margin-top:2px;">🖥️ 屏幕底部</div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle"><input type="checkbox" id="tgAutoClear"><span class="track"><span class="thumb"></span></span></div>
+            <div class="sub small" style="margin-top:2px;">🚜 自动铲雪</div>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle"><input type="checkbox" id="tgBalls"><span class="track"><span class="thumb"></span></span></div>
+            <div class="sub small" style="margin-top:2px;">⛄ 雪球雪人</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="hrow wrap" style="gap:6px;">
+          <button class="btn small" id="btnShake">💨 摇落积雪</button>
+          <button class="btn small" id="btnBurst">🌨️ 暴雪爆发</button>
+          <button class="btn small" id="btnSweep">🚜 立即铲雪</button>
+          <button class="btn small" id="btnSnowman">⛄ 堆个雪人</button>
+        </div>
+      </div>
+
+      <!-- weather -->
+      <div class="card">
+        <div class="section-title" style="margin-bottom:4px;">🌨️ 天气微调</div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="name">下雪强度</span><span class="badge" id="bFlakes">中雪</span></div>
+          <input type="range" id="sFlakes" min="40" max="950" step="10" />
+          <div class="slider-hints"><span>微雪</span><span>暴雪</span></div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="name">雪花大小</span><span class="badge" id="bFlakeSize">适中</span></div>
+          <input type="range" id="sFlakeSize" min="0.55" max="1.65" step="0.05" />
+          <div class="slider-hints"><span>细雪</span><span>鹅毛</span></div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="name">风力风向</span><span class="badge" id="bWind">无风</span></div>
+          <input type="range" id="sWind" min="-1" max="1" step="0.05" />
+          <div class="slider-hints"><span>← 左风</span><span>右风 →</span></div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="name">积雪厚度</span><span class="badge" id="bDrift">24 pt</span></div>
+          <input type="range" id="sDrift" min="10" max="48" step="1" />
+          <div class="slider-hints"><span>薄霜</span><span>深雪</span></div>
+        </div>
+      </div>
+
+      <!-- music -->
+      <div class="card">
+        <div class="hrow spread" style="margin-bottom:6px;">
+          <span class="section-title">🎵 圣诞八音盒</span>
+          <div class="hrow" style="gap:5px;">
+            <button class="btn tiny" id="btnCredits">鸣谢</button>
+            <button class="btn tiny mint" id="btnImport">+ 本地</button>
+          </div>
+        </div>
+        <div class="hrow" style="gap:4px;margin-bottom:5px;">
+          <div style="flex:1;min-width:0;">
+            <div class="track-title" id="trackTitle" style="font-size:12px;font-weight:700;">—</div>
+            <div class="sub small" id="trackSub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">—</div>
+          </div>
+        </div>
+        <div id="trackList"></div>
+        <div class="divider"></div>
+        <div class="hrow" style="gap:6px;justify-content:center;">
+          <button class="btn" id="btnPrev">⏮</button>
+          <button class="btn primary" id="btnPlay">▶</button>
+          <button class="btn" id="btnNext">⏭</button>
+          <button class="btn" id="btnShuffle">🔀</button>
+        </div>
+        <div class="slider-row" style="margin-top:6px;">
+          <div class="slider-top"><span class="name">🔈 音量</span></div>
+          <input type="range" id="sVolume" min="0" max="1" step="0.01" />
+        </div>
+      </div>
+
+      <!-- party: santa + trees + buddies -->
+      <div class="card">
+        <div class="section-title" style="margin-bottom:6px;">🎅 圣诞伙伴与装饰</div>
+        <div class="hrow wrap" style="gap:6px;margin-bottom:6px;">
+          <button class="btn small primary" id="btnSanta">🎅 圣诞老人驾临</button>
+          <button class="btn small" id="btnFly">🦌 放飞</button>
+          <button class="btn small" id="btnJingle">🔔 铃</button>
+        </div>
+        <div class="hrow spread" style="margin-bottom:4px;">
+          <span class="sub small">飞过间隔</span>
+          <div class="seg" id="segDeer"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="hrow spread" style="margin-bottom:4px;">
+          <div class="hrow" style="gap:5px;">
+            <span class="small" style="font-weight:600;">🎄 圣诞树</span>
+            <button class="btn tiny mint" id="btnAddTree">+ 加树</button>
+            <button class="btn tiny danger" id="btnClearTree">清除</button>
+          </div>
+          <div class="toggle"><input type="checkbox" id="tgTrees"><span class="track"><span class="thumb"></span></span></div>
+        </div>
+        <div class="hrow spread" style="margin-bottom:6px;">
+          <span class="sub small">摆放位置</span>
+          <div class="seg" id="segTreePos"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="hrow spread" style="margin-bottom:6px;">
+          <div>
+            <div class="small" style="font-weight:600;">🐾 圣诞伙伴团（<span id="buddyTotal">0</span>位）</div>
+            <div class="sub small">拖拽甩飞 · 吸侧壁攀爬</div>
+          </div>
+          <div class="toggle"><input type="checkbox" id="tgBuddies"><span class="track"><span class="thumb"></span></span></div>
+        </div>
+        <div class="hrow" style="gap:6px;" id="buddyRow1"></div>
+        <div class="hrow" style="gap:6px;margin-top:6px;" id="buddyRow2"></div>
+      </div>
+
+      <!-- plow -->
+      <div class="card">
+        <div class="section-title" style="margin-bottom:6px;">🚜 铲雪车涂装与速度</div>
+        <div class="seg" id="segPlow" style="margin-bottom:6px;"></div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="name">推车速度</span><span class="badge" id="bPlowSpeed">1.0x</span></div>
+          <input type="range" id="sPlowSpeed" min="0.5" max="2.2" step="0.05" />
+        </div>
+        <div class="hrow spread">
+          <span class="sub small">自动间隔</span>
+          <div class="seg" id="segSweep"></div>
+        </div>
+      </div>
+
+      <!-- garland -->
+      <div class="card">
+        <div class="hrow spread" style="margin-bottom:6px;">
+          <span class="section-title">✨ 顶部彩灯</span>
+          <div class="toggle"><input type="checkbox" id="tgGarlands"><span class="track"><span class="thumb"></span></span></div>
+        </div>
+        <div class="seg" id="segGarland" style="margin-bottom:6px;"></div>
+        <div class="slider-row">
+          <div class="slider-top"><span class="name">闪烁频率</span><span class="badge" id="bTwinkle">微暖</span></div>
+          <input type="range" id="sTwinkle" min="0" max="1" step="0.05" />
+          <div class="slider-hints"><span>慢呼吸</span><span>派对</span></div>
+        </div>
+        <div class="hrow spread" style="margin-top:4px;">
+          <div>
+            <div class="small" style="font-weight:600;">🎬 全屏上方下雪</div>
+            <div class="sub small">关掉看视频更省电</div>
+          </div>
+          <div class="toggle"><input type="checkbox" id="tgFullscreen"><span class="track"><span class="thumb"></span></span></div>
+        </div>
+      </div>
+
+      <!-- footer -->
+      <div class="card">
+        <div class="footer">
+          <button class="btn small" id="btnBattery">🍃 省电模式</button>
+          <button class="btn small" id="btnLogin">⏻ 开机自启</button>
+          <span class="sub small" style="margin-left:auto;">拖拽雪球叠三层可成雪人</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/settings.js"></script>
+</body>
+</html>

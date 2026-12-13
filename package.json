@@ -1,0 +1,53 @@
+{
+  "name": "snowtale",
+  "productName": "SnowTale",
+  "version": "1.0.0",
+  "description": "SnowTale — Windows 桌面飘雪与圣诞桌面宠物（Electron 移植版）",
+  "author": "SnowTale contributors",
+  "license": "MIT",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "icon": "python3 scripts/make_icon.py",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable",
+    "pack": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.snowtale.desktop",
+    "productName": "SnowTale",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main/**/*",
+      "preload/**/*",
+      "renderer/**/*",
+      "!renderer/assets/music/*.mp3.tmp"
+    ],
+    "asarUnpack": [
+      "renderer/assets/music/**/*"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SnowTale"
+    }
+  }
+}
